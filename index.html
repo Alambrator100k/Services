@@ -1055,8 +1055,7 @@
 
     <script>
         // بيانات Telegram
-        const BOT_TOKEN = '6683240061:AAEGfUi3Gt-WQoUkpxTwUDXZzSrkHjFFGlg';
-        const CHAT_ID = '6113061454';
+        const WEB3FORMS_KEY = 'b5758428-ad23-4c5c-9f07-d4da8838141c';
         
         // تفعيل القائمة المتحركة
         document.addEventListener('DOMContentLoaded', function() {
@@ -1176,22 +1175,22 @@
                 const problem = document.getElementById('problem').value;
                 
                 // إنشاء رسالة منظمة
-                const message = `طلب خدمة جديد:%0A%0A
-                🧑‍💼 الاسم: ${name}%0A
-                📞 الهاتف: ${phone}%0A
-                🛠️ الخدمة: ${service}%0A
-                📝 الوصف: ${problem}%0A
-                ⭐ التقييم: ${currentRating}/5%0A
-                🕒 الوقت: ${new Date().toLocaleString('ar-SA')}%0A
-                📍 المصدر: موقع الويب`;
+                const message = `طلب خدمة جديد:\n\n🧑‍💼 الاسم: ${name}\n📞 الهاتف: ${phone}\n🛠️ الخدمة: ${service}\n📝 الوصف: ${problem}\n⭐ التقييم: ${currentRating}/5\n🕒 الوقت: ${new Date().toLocaleString('ar-SA')}\n📍 المصدر: موقع الويب`;
                 
-                // إرسال الرسالة إلى Telegram
-                fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage?chat_id=${CHAT_ID}&text=${message}`, {
-                    method: 'GET'
+                // إرسال الرسالة إلى البريد
+                fetch('https://api.web3forms.com/submit', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                    body: JSON.stringify({
+                        access_key: WEB3FORMS_KEY,
+                        subject: 'طلب خدمة جديد - موقع Services',
+                        from_name: 'Services Site',
+                        message: message
+                    })
                 })
                 .then(response => response.json())
                 .then(data => {
-                    if (data.ok) {
+                    if (data.success) {
                         alert('تم إرسال طلبك بنجاح! سنتواصل معك قريبًا.');
                         form.reset();
                         
